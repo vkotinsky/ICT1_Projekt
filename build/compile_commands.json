@@ -1,0 +1,8 @@
+[
+{
+  "directory": "C:/Users/vitko/Documents/Kontakty/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -g -std=gnu++17 -o CMakeFiles\\ICT1_Projekt.dir\\main.cpp.obj -c C:\\Users\\vitko\\Documents\\Kontakty\\main.cpp",
+  "file": "C:/Users/vitko/Documents/Kontakty/main.cpp",
+  "output": "C:/Users/vitko/Documents/Kontakty/build/CMakeFiles/ICT1_Projekt.dir/main.cpp.obj"
+}
+]

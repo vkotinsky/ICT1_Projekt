@@ -1,0 +1,3 @@
+C:/Users/vitko/Documents/Kontakty/build/CMakeFiles/ICT1_Projekt.dir
+C:/Users/vitko/Documents/Kontakty/build/CMakeFiles/edit_cache.dir
+C:/Users/vitko/Documents/Kontakty/build/CMakeFiles/rebuild_cache.dir
