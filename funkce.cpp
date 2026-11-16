@@ -45,7 +45,34 @@ void show (struct kontakt* prvni)
         printf("%s\n", aktKontakt->prezdivka);
         aktKontakt = aktKontakt->dalsi;
     }
-    
+}
 
 
+void del (char* prezdivka, struct kontakt** prvni)
+{
+    struct kontakt* aktKontakt = *prvni;
+    struct kontakt* pomocna = NULL;
+
+
+    while (aktKontakt)
+    {
+
+        if (strcmp(aktKontakt->prezdivka, prezdivka) == 0)
+        {
+            if (pomocna == NULL)
+            {
+                *prvni = aktKontakt->dalsi;
+            }
+
+            else
+            {
+                pomocna->dalsi = aktKontakt->dalsi;
+            }
+            free(aktKontakt);
+            return;
+        }
+
+        pomocna = aktKontakt;
+        aktKontakt = aktKontakt->dalsi;
+    }
 }
