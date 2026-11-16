@@ -1,3 +1,0 @@
-C:/Users/vitko/Documents/ICT1_Projekt/build/CMakeFiles/ICT1_Projekt.dir
-C:/Users/vitko/Documents/ICT1_Projekt/build/CMakeFiles/edit_cache.dir
-C:/Users/vitko/Documents/ICT1_Projekt/build/CMakeFiles/rebuild_cache.dir
