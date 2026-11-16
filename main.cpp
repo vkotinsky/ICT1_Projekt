@@ -6,8 +6,10 @@
 
 
 int main() {
+    //Ukazatel na první kontakt (nikdy nemazat)
     struct kontakt* prvni = NULL;
 
+    //Vytvoření 5 kontaktů kvuli testování
     char prezdivka[DELKAJMENA] = "Test";
     char prezdivka1[DELKAJMENA] = "Test1";
     char prezdivka2[DELKAJMENA] = "Test2";
@@ -25,9 +27,16 @@ int main() {
     add(prezdivka3, jmeno, prijmeni, telefon, email, &prvni);
     add(prezdivka4, jmeno, prijmeni, telefon, email, &prvni);
 
+
+
+
+
     struct kontakt* vybrany = vyber_kontakt(prvni);
 
 
+
+    
+    //Test jestli vybrání funguje
     printf("\n\n\n\nVybrany kontakt je %s", vybrany->prezdivka);
 
 

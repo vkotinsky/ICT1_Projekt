@@ -3,7 +3,7 @@
 #include <string.h>
 #include "funkce.h"
 
-
+//Funkce na pridani kontaktu
 void add(char* prezdivka, char* jmeno, char* prijmeni, int telefon, char* email, struct kontakt** uk_prvni)
 {
     struct kontakt* novyKontakt;
@@ -35,7 +35,7 @@ void add(char* prezdivka, char* jmeno, char* prijmeni, int telefon, char* email,
     novyKontakt->dalsi = NULL;
 }
 
-
+//Funkce na odstraneni kontaktu
 void del (char* prezdivka, struct kontakt** prvni)
 {
     struct kontakt* aktKontakt = *prvni;

@@ -11,6 +11,7 @@ struct kontakt* vyber_kontakt(struct kontakt* prvni)
 
     struct kontakt* zacatek = prvni;
 
+    //zjisteni poctu kontaktu
     while (zacatek)
     {
         pocet++;
@@ -23,10 +24,12 @@ struct kontakt* vyber_kontakt(struct kontakt* prvni)
 
     while (true)
     {
+        //vymazani terminalu
         system("cls");
 
         zacatek = prvni;
 
+        //posouvání "vybrany" pomocí šipek funguje jako index 
         for(int i = 0; i < pocet; i++)
         {
             if (i == vybrany)
