@@ -2,6 +2,7 @@
 #include  <math.h>
 #include <stdio.h>
 #include "funkce.h"
+#include "vybirani.h"
 
 
 int main() {
@@ -24,16 +25,12 @@ int main() {
     add(prezdivka3, jmeno, prijmeni, telefon, email, &prvni);
     add(prezdivka4, jmeno, prijmeni, telefon, email, &prvni);
 
-    printf("TEST 1:\n");
+    struct kontakt* vybrany = vyber_kontakt(prvni);
 
-    show(prvni);
 
-    del(prezdivka1, &prvni);
-    printf("\n\n");
+    printf("\n\n\n\nVybrany kontakt je %s", vybrany->prezdivka);
 
-    printf("TEST 2:\n");
-
-    show(prvni);
 
     return 0;
 }
+

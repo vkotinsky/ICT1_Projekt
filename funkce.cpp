@@ -36,18 +36,6 @@ void add(char* prezdivka, char* jmeno, char* prijmeni, int telefon, char* email,
 }
 
 
-void show (struct kontakt* prvni)
-{
-    struct kontakt* aktKontakt = prvni;
-
-    while (aktKontakt)
-    {
-        printf("%s\n", aktKontakt->prezdivka);
-        aktKontakt = aktKontakt->dalsi;
-    }
-}
-
-
 void del (char* prezdivka, struct kontakt** prvni)
 {
     struct kontakt* aktKontakt = *prvni;
