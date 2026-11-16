@@ -1,14 +1,20 @@
 #pragma once
 
+#define DELKAJMENA 30
+
+
 struct kontakt
 {
-    char jmeno[30];
-
+    char prezdivka[DELKAJMENA];
+    char jmeno[DELKAJMENA];
+    char prijmeni[DELKAJMENA];
+    int telefon;
+    char email[50];
+    struct kontakt* dalsi;
 };
 
 
 
-
-void load_kontakty(kontakt seznam[], int delka);
-
+void add(char* prezdivka, char* jmeno, char* prijmeni, int telefon, char* email, struct kontakt** uk_prvni);
+void show (struct kontakt* prvni);
 

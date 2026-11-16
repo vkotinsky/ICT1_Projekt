@@ -2,18 +2,25 @@
 #include  <math.h>
 #include <stdio.h>
 #include "funkce.h"
-#include "test_kontakty.h"
+
 
 int main() {
+    struct kontakt* prvni = NULL;
 
-    kontakt SeznamKontaktu[100];
-    int pocetKontaktu = 0;
+    char prezdivka[DELKAJMENA] = "Test";
+    char jmeno[DELKAJMENA] = "Jan";
+    char prijmeni[DELKAJMENA] = "Novak";
+    int telefon = 123456789;
+    char email[DELKAJMENA] = "jan@novak.cz";
 
- 
-    nacti_testovaci_kontakty(SeznamKontaktu, &pocetKontaktu);
+    
+    add(prezdivka, jmeno, prijmeni, telefon, email, &prvni);
+    add(prezdivka, jmeno, prijmeni, telefon, email, &prvni);
+    add(prezdivka, jmeno, prijmeni, telefon, email, &prvni);
+    add(prezdivka, jmeno, prijmeni, telefon, email, &prvni);
+    add(prezdivka, jmeno, prijmeni, telefon, email, &prvni);
 
-  
-    load_kontakty(SeznamKontaktu, pocetKontaktu);
+    show(prvni);
 
     return 0;
 }

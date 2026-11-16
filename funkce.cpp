@@ -1,16 +1,51 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include "funkce.h"
 
-void test ()
+
+void add(char* prezdivka, char* jmeno, char* prijmeni, int telefon, char* email, struct kontakt** uk_prvni)
 {
-    printf("Funguje");
+    struct kontakt* novyKontakt;
+    struct kontakt* aktKontakt;
+
+    novyKontakt = (struct kontakt*) malloc(sizeof(struct kontakt));
+
+    strcpy(novyKontakt->prezdivka, prezdivka);
+    strcpy(novyKontakt->jmeno, jmeno);
+    strcpy(novyKontakt->prijmeni, prijmeni);
+    strcpy(novyKontakt->email, email);
+    novyKontakt->telefon = telefon;
+    novyKontakt->dalsi = NULL;
+
+    if (*uk_prvni == NULL)
+    {
+        *uk_prvni = novyKontakt;
+        return;
+    }
+
+    aktKontakt = *uk_prvni;
+
+    while (aktKontakt->dalsi != NULL)
+    {
+        aktKontakt = aktKontakt->dalsi;
+    }   
+
+    aktKontakt->dalsi = novyKontakt;
+    novyKontakt->dalsi = NULL;
 }
 
-void load_kontakty (kontakt seznam[], int delka)
-{
 
-    for (int i = 0; i < delka; i++)
+void show (struct kontakt* prvni)
+{
+    struct kontakt* aktKontakt = prvni;
+
+    while (aktKontakt)
     {
-        printf("#%d %s\n", i, seznam[i].jmeno);
+        printf("%s\n", aktKontakt->prezdivka);
+        aktKontakt = aktKontakt->dalsi;
     }
+    
+
+
 }
