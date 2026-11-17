@@ -5,11 +5,11 @@
 #include "funkce.h"
 
 
-struct kontakt* vyber_kontakt(struct kontakt* prvni)
+struct kontakt* vyber_kontakt(struct kontakt** prvni)
 {
     int pocet = 0;
 
-    struct kontakt* zacatek = prvni;
+    struct kontakt* zacatek = *prvni;
 
     //zjisteni poctu kontaktu
     while (zacatek)
@@ -27,8 +27,9 @@ struct kontakt* vyber_kontakt(struct kontakt* prvni)
         //vymazani terminalu
         system("cls");
 
-        zacatek = prvni;
+        zacatek = *prvni;
 
+        printf("a: Pridani kontaktu\nEnt: Vybrani kontaktu\nEsc: Ukonceni\n\n");
         //posouvání "vybrany" pomocí šipek funguje jako index 
         for(int i = 0; i < pocet; i++)
         {
@@ -48,33 +49,53 @@ struct kontakt* vyber_kontakt(struct kontakt* prvni)
 
 
         int klavesa = _getch();
-        //sipka vraci dve hodnoty
-        if (klavesa == 224 || klavesa == 0) 
+        
+        switch (klavesa)
         {
-            klavesa = _getch(); 
+            case 0:
+            case 224:
+            {
+                klavesa = _getch();
 
-            //sipka nahoru
-            if (klavesa == 72 && vybrany > 0) {
-                vybrany--; 
+                // sipka nahoru
+                if (klavesa == 72 && vybrany > 0) {
+                    vybrany--; 
+                }
+                // sipka dolu
+                else if (klavesa == 80 && vybrany < pocet - 1) {   
+                    vybrany++;
+                }
+                break;
             }
-            //sipka dolu
-            else if (klavesa == 80 && vybrany < pocet - 1) {   
-                vybrany++;
+        
+            case 13:
+            {
+                // Enter
+                zacatek = *prvni;
+                for (int i = 0; i < vybrany; i++) {
+                    zacatek = zacatek->dalsi;
+                }
+                return zacatek;
             }
-        }
-        //Enter
-        else if (klavesa == 13) 
-        {   
-            zacatek = prvni;
-            for (int i = 0; i < vybrany; i++) {
-                zacatek = zacatek->dalsi;
+
+            //Esc
+            case 27:
+                return NULL;
+            
+            case 97:
+            {
+                
+                onadd(prvni, &pocet);
+
+
             }
-            return zacatek;
+
+            default:
+                break;
         }
-        //Esc
-        else if (klavesa == 27) 
-        {
-            return NULL;
-        }
+            
+
+        
+       
     }
 }

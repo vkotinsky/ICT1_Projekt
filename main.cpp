@@ -31,7 +31,7 @@ int main() {
 
 
 
-    struct kontakt* vybrany = vyber_kontakt(prvni);
+    struct kontakt* vybrany = vyber_kontakt(&prvni);
 
 
 

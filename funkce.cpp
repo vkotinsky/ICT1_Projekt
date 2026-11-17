@@ -64,3 +64,37 @@ void del (char* prezdivka, struct kontakt** prvni)
         aktKontakt = aktKontakt->dalsi;
     }
 }
+
+
+void onadd(struct kontakt** prvni, int* pocet)
+{
+    char prezdivka[DELKAJMENA];
+    char jmeno[DELKAJMENA];
+    char prijmeni[DELKAJMENA];
+    char email[50];
+    int telefon;
+
+    printf("\n\n\nZadejte prezdivku: ");
+    fgets(prezdivka, DELKAJMENA, stdin);
+    prezdivka[strcspn(prezdivka, "\n")] = 0; 
+
+    printf("Zadejte jmeno: ");
+    fgets(jmeno, DELKAJMENA, stdin);
+    jmeno[strcspn(jmeno, "\n")] = 0;
+
+    printf("Zadejte prijmeni: ");
+    fgets(prijmeni, DELKAJMENA, stdin);
+    prijmeni[strcspn(prijmeni, "\n")] = 0;
+
+    printf("Zadejte email: ");
+    fgets(email, 50, stdin);
+    email[strcspn(email, "\n")] = 0;
+
+    printf("Zadejte telefon:");
+    scanf("%d", &telefon);
+    while (getchar() != '\n');
+
+    add(prezdivka, jmeno, prijmeni, telefon, email, prvni);
+
+    (*pocet)++;
+}
