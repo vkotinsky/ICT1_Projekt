@@ -17,5 +17,5 @@ struct kontakt
 
 void add(char* prezdivka, char* jmeno, char* prijmeni, int telefon, char* email, struct kontakt** uk_prvni);
 void del (char* prezdivka, struct kontakt** prvni);
-
+void show (struct kontakt* vy_kontakt);
 void onadd(struct kontakt** prvni, int* pocet);

@@ -1,7 +1,5 @@
 #pragma once
 
-struct kontakt* vyber_kontakt(struct kontakt** prvni);
-
-
+void vyber_kontakt(struct kontakt** prvni);
 
 

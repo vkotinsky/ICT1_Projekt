@@ -5,7 +5,7 @@
 #include "funkce.h"
 
 
-struct kontakt* vyber_kontakt(struct kontakt** prvni)
+void vyber_kontakt(struct kontakt** prvni)
 {
     int pocet = 0;
 
@@ -29,7 +29,7 @@ struct kontakt* vyber_kontakt(struct kontakt** prvni)
 
         zacatek = *prvni;
 
-        printf("a: Pridani kontaktu\nEnt: Vybrani kontaktu\nEsc: Ukonceni\n\n");
+        printf("a: Pridani kontaktu\nEnter: Vybrani kontaktu\nEsc: Ukonceni\n\n");
         //posouvání "vybrany" pomocí šipek funguje jako index 
         for(int i = 0; i < pocet; i++)
         {
@@ -52,6 +52,7 @@ struct kontakt* vyber_kontakt(struct kontakt** prvni)
         
         switch (klavesa)
         {
+            //sipky
             case 0:
             case 224:
             {
@@ -67,35 +68,28 @@ struct kontakt* vyber_kontakt(struct kontakt** prvni)
                 }
                 break;
             }
-        
+            // Enter
             case 13:
             {
-                // Enter
                 zacatek = *prvni;
                 for (int i = 0; i < vybrany; i++) {
                     zacatek = zacatek->dalsi;
                 }
-                return zacatek;
-            }
 
+                show(zacatek);
+                break;
+            }
             //Esc
             case 27:
-                return NULL;
-            
+                return;
+            //a
             case 97:
-            {
-                
+            {  
                 onadd(prvni, &pocet);
-
-
             }
 
             default:
                 break;
         }
-            
-
-        
-       
     }
 }

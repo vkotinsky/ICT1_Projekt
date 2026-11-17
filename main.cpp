@@ -31,13 +31,12 @@ int main() {
 
 
 
-    struct kontakt* vybrany = vyber_kontakt(&prvni);
+    vyber_kontakt(&prvni);
 
 
 
     
-    //Test jestli vybrání funguje
-    printf("\n\n\n\nVybrany kontakt je %s", vybrany->prezdivka);
+
 
 
     return 0;
