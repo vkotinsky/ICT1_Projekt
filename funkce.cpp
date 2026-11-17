@@ -37,7 +37,7 @@ void add(char* prezdivka, char* jmeno, char* prijmeni, int telefon, char* email,
 }
 
 //Funkce na odstraneni kontaktu
-void del (char* prezdivka, struct kontakt** prvni)
+void del (struct kontakt* vy_kontakt, struct kontakt** prvni, int* pocet)
 {
     struct kontakt* aktKontakt = *prvni;
     struct kontakt* pomocna = NULL;
@@ -45,19 +45,18 @@ void del (char* prezdivka, struct kontakt** prvni)
 
     while (aktKontakt)
     {
-
-        if (strcmp(aktKontakt->prezdivka, prezdivka) == 0)
+        if (aktKontakt == vy_kontakt)
         {
             if (pomocna == NULL)
             {
                 *prvni = aktKontakt->dalsi;
             }
-
             else
             {
                 pomocna->dalsi = aktKontakt->dalsi;
             }
             free(aktKontakt);
+            (*pocet)--;
             return;
         }
 
@@ -101,27 +100,32 @@ void onadd(struct kontakt** prvni, int* pocet)
 }
 
 //Funkce na vypsani vsech informaci o kontaktu
-void show (struct kontakt* vy_kontakt)
+void show (struct kontakt* vy_kontakt, struct kontakt** prvni, int* pocet)
 {
     while (true)
     {
-    system("cls");
+        system("cls");
 
-    printf("Informace o zvolenem kontaktu:\n\n\n");
-    printf("Prezdivka: %s\n", vy_kontakt->prezdivka);
-    printf("Jmeno: %s\n", vy_kontakt->jmeno);
-    printf("Prijmeni: %s\n", vy_kontakt->prijmeni);
-    printf("Telefon: %d\n", vy_kontakt->telefon);
-    printf("Email: %s\n", vy_kontakt->email);
-    printf("\n\nb: Vraceni zpet");
+        printf("Informace o zvolenem kontaktu:\n\n\n");
+        printf("Prezdivka: %s\n", vy_kontakt->prezdivka);
+        printf("Jmeno: %s\n", vy_kontakt->jmeno);
+        printf("Prijmeni: %s\n", vy_kontakt->prijmeni);
+        printf("Telefon: %d\n", vy_kontakt->telefon);
+        printf("Email: %s\n", vy_kontakt->email);
+        printf("\n\nd: Smazani Kontaktu");
+        printf("\nb: Vraceni zpet");
 
-    int klavesa = _getch();
-
-    //Zmacknuti b = vraceni do funkce vybirani
-    switch (klavesa)
-    {
-    case 98:
-        return;
-    }
+        int klavesa = _getch();    
+        switch (klavesa)
+        {
+            //Zmacknuti b = vraceni do funkce vybirani
+            case 98:
+                return;
+            case 100:
+            {
+                del(vy_kontakt, prvni, pocet);
+                return;
+            }
+        }
     }   
 }

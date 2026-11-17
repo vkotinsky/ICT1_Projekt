@@ -76,7 +76,7 @@ void vyber_kontakt(struct kontakt** prvni)
                     zacatek = zacatek->dalsi;
                 }
 
-                show(zacatek);
+                show(zacatek, prvni, &pocet);
                 break;
             }
             //Esc
@@ -86,6 +86,7 @@ void vyber_kontakt(struct kontakt** prvni)
             case 97:
             {  
                 onadd(prvni, &pocet);
+                break;
             }
 
             default:
