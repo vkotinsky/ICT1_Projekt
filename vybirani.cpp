@@ -71,12 +71,12 @@ void vyber_kontakt(struct kontakt** prvni)
             // Enter
             case 13:
             {
-                zacatek = *prvni;
+                struct kontakt* uk_vybrany = *prvni;
                 for (int i = 0; i < vybrany; i++) {
-                    zacatek = zacatek->dalsi;
+                    uk_vybrany = uk_vybrany->dalsi;
                 }
 
-                show(zacatek, prvni, &pocet);
+                show(uk_vybrany, prvni, &pocet);
                 break;
             }
             //Esc

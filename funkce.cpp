@@ -129,3 +129,13 @@ void show (struct kontakt* vy_kontakt, struct kontakt** prvni, int* pocet)
         }
     }   
 }
+
+
+void edit (struct kontakt* vy_kontakt)
+{
+    
+
+
+
+
+}
