@@ -113,6 +113,7 @@ void show (struct kontakt* vy_kontakt, struct kontakt** prvni, int* pocet)
         printf("Telefon: %d\n", vy_kontakt->telefon);
         printf("Email: %s\n", vy_kontakt->email);
         printf("\n\nd: Smazani Kontaktu");
+        printf("\ne: Uprava Kontaktu");
         printf("\nb: Vraceni zpet");
 
         int klavesa = _getch();    
@@ -121,11 +122,73 @@ void show (struct kontakt* vy_kontakt, struct kontakt** prvni, int* pocet)
             //Zmacknuti b = vraceni do funkce vybirani
             case 98:
                 return;
+            //delete
             case 100:
             {
                 del(vy_kontakt, prvni, pocet);
                 return;
             }
+            //u 
+            case 101:
+            {
+                edit(vy_kontakt);
+                break;
+
+            }
         }
     }   
+}
+
+
+//Funkce na upravu kontaktu
+void edit(struct kontakt* vy_kontakt)
+{
+    char temp[50]; 
+
+    system("cls");
+    printf("Uprava kontaktu (stisknutim Enteru ponechate puvodni hodnotu)\n\n");
+
+    
+    printf("Zadejte novou prezdivku (puvodni: %s): ", vy_kontakt->prezdivka);
+    fgets(temp, DELKAJMENA, stdin);
+    temp[strcspn(temp, "\n")] = 0;
+    if (strlen(temp) > 0) { 
+        strcpy(vy_kontakt->prezdivka, temp);
+    }
+
+    
+    printf("Zadejte nove jmeno (puvodni: %s): ", vy_kontakt->jmeno);
+    fgets(temp, DELKAJMENA, stdin);
+    temp[strcspn(temp, "\n")] = 0;
+    if (strlen(temp) > 0) {
+        strcpy(vy_kontakt->jmeno, temp);
+    }
+
+   
+    printf("Zadejte nove prijmeni (puvodni: %s): ", vy_kontakt->prijmeni);
+    fgets(temp, DELKAJMENA, stdin);
+    temp[strcspn(temp, "\n")] = 0;
+    if (strlen(temp) > 0) {
+        strcpy(vy_kontakt->prijmeni, temp);
+    }
+
+    
+    printf("Zadejte novy email (puvodni: %s): ", vy_kontakt->email);
+    fgets(temp, 50, stdin);
+    temp[strcspn(temp, "\n")] = 0;
+    if (strlen(temp) > 0) {
+        strcpy(vy_kontakt->email, temp);
+    }
+
+    
+    printf("Zadejte novy telefon (puvodni: %d): ", vy_kontakt->telefon);
+    fgets(temp, 50, stdin);
+    temp[strcspn(temp, "\n")] = 0;
+    if (strlen(temp) > 0) {
+        
+        int nove_cislo;
+        if (sscanf(temp, "%d", &nove_cislo) == 1) {
+            vy_kontakt->telefon = nove_cislo;
+        }
+    }
 }
