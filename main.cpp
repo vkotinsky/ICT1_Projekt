@@ -1,6 +1,4 @@
 #include <iostream>
-#include  <math.h>
-#include <stdio.h>
 #include "funkce.h"
 #include "vybirani.h"
 
@@ -8,6 +6,8 @@
 int main() {
     //Ukazatel na první kontakt (nikdy nemazat)
     struct kontakt* prvni = NULL;
+    char* kategorie[MAX] = {(char*)"Pratele", (char*)"Rodina"};
+    int pocet_cat = 2;
 
     //Vytvoření 5 kontaktů kvuli testování
     char prezdivka[DELKAJMENA] = "Test";
@@ -17,7 +17,7 @@ int main() {
     char prezdivka4[DELKAJMENA] = "Test4";
     char jmeno[DELKAJMENA] = "Jan";
     char prijmeni[DELKAJMENA] = "Novak";
-    int telefon = 123456789;
+    char telefon[DELKAJMENA] = "123456789";
     char email[50] = "jan@novak.cz";
 
     
@@ -31,7 +31,7 @@ int main() {
 
 
 
-    vyber_kontakt(&prvni);
+    vyber_kontakt(&prvni, kategorie, &pocet_cat);
 
 
 

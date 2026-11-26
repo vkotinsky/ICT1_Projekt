@@ -5,7 +5,7 @@
 #include <conio.h>
 
 //Funkce na pridani kontaktu
-void add(char* prezdivka, char* jmeno, char* prijmeni, int telefon, char* email, struct kontakt** uk_prvni)
+void add(char* prezdivka, char* jmeno, char* prijmeni, char* telefon, char* email, struct kontakt** uk_prvni)
 {
     struct kontakt* novyKontakt;
     struct kontakt* aktKontakt;
@@ -16,8 +16,9 @@ void add(char* prezdivka, char* jmeno, char* prijmeni, int telefon, char* email,
     strcpy(novyKontakt->jmeno, jmeno);
     strcpy(novyKontakt->prijmeni, prijmeni);
     strcpy(novyKontakt->email, email);
-    novyKontakt->telefon = telefon;
+    strcpy(novyKontakt->telefon, telefon);
     novyKontakt->dalsi = NULL;
+    strcpy(novyKontakt->kategorie, "");
 
     if (*uk_prvni == NULL)
     {
@@ -72,7 +73,7 @@ void onadd(struct kontakt** prvni, int* pocet)
     char jmeno[DELKAJMENA];
     char prijmeni[DELKAJMENA];
     char email[50];
-    int telefon;
+    char telefon[DELKAJMENA];
 
     printf("\n\n\nZadejte prezdivku: ");
     fgets(prezdivka, DELKAJMENA, stdin);
@@ -90,9 +91,9 @@ void onadd(struct kontakt** prvni, int* pocet)
     fgets(email, 50, stdin);
     email[strcspn(email, "\n")] = 0;
 
-    printf("Zadejte telefon:");
-    scanf("%d", &telefon);
-    while (getchar() != '\n');
+    printf("Zadejte telefon: ");
+    fgets(telefon, 20, stdin);
+    telefon[strcspn(telefon, "\n")] = 0;
 
     add(prezdivka, jmeno, prijmeni, telefon, email, prvni);
 
@@ -110,8 +111,14 @@ void show (struct kontakt* vy_kontakt, struct kontakt** prvni, int* pocet)
         printf("Prezdivka: %s\n", vy_kontakt->prezdivka);
         printf("Jmeno: %s\n", vy_kontakt->jmeno);
         printf("Prijmeni: %s\n", vy_kontakt->prijmeni);
-        printf("Telefon: %d\n", vy_kontakt->telefon);
+        printf("Telefon: %s\n", vy_kontakt->telefon);
         printf("Email: %s\n", vy_kontakt->email);
+
+        if (vy_kontakt->kategorie != "")
+            {
+                printf("Kategorie: %s\n", vy_kontakt->kategorie);
+            }
+        
         printf("\n\nd: Smazani Kontaktu");
         printf("\ne: Uprava Kontaktu");
         printf("\nb: Vraceni zpet");
@@ -120,19 +127,24 @@ void show (struct kontakt* vy_kontakt, struct kontakt** prvni, int* pocet)
         switch (klavesa)
         {
             //Zmacknuti b = vraceni do funkce vybirani
-            case 98:
+            case 'b':
                 return;
-            //delete
-            case 100:
+            //d = smazani kontaktu
+            case 'd':
             {
                 del(vy_kontakt, prvni, pocet);
                 return;
             }
-            //u 
-            case 101:
+            //u = uprava kontaktu
+            case 'e':
             {
                 edit(vy_kontakt);
                 break;
+
+            }
+            case 107:
+            {
+
 
             }
         }
@@ -181,14 +193,68 @@ void edit(struct kontakt* vy_kontakt)
     }
 
     
-    printf("Zadejte novy telefon (puvodni: %d): ", vy_kontakt->telefon);
+    printf("Zadejte novy email (puvodni: %s): ", vy_kontakt->telefon);
     fgets(temp, 50, stdin);
     temp[strcspn(temp, "\n")] = 0;
     if (strlen(temp) > 0) {
-        
-        int nove_cislo;
-        if (sscanf(temp, "%d", &nove_cislo) == 1) {
-            vy_kontakt->telefon = nove_cislo;
-        }
+        strcpy(vy_kontakt->telefon, temp);
     }
 }
+
+
+
+void kontakt_kat()
+{
+
+
+
+
+
+
+}
+
+int show_cat(char* kategorie[], int* pocet_cat)
+{
+
+    system("cls");
+    printf("Seznam kategorii:\n\n");
+    
+    for (int i = 0; i < (*pocet_cat); i++)
+    {
+        printf("%d. %s\n", i + 1, kategorie[i]);
+    }
+    
+    printf("\na = Pridani nove kategorie");
+    printf("\nJina libovolna klavesa = Navrat");
+
+    int klavesa = _getch();
+
+    return klavesa;
+}
+
+void add_cat(char* kategorie[], int* pocet_cat)
+{
+    char jmeno_cat[DELKAJMENA];
+
+    if (*pocet_cat < MAX)
+    {  
+        printf("Max kategorii\n");
+        return;
+    }
+    system("cls");
+    printf("Zadejte jmeno nove kategorie\n");
+    fgets(jmeno_cat, DELKAJMENA, stdin);
+    jmeno_cat[strcspn(jmeno_cat, "\n")] = 0;
+
+    kategorie[*pocet_cat] = (char*)malloc(strlen(jmeno_cat) + 1);
+    strcpy(kategorie[*pocet_cat], jmeno_cat);  
+
+
+    (*pocet_cat)++;
+
+}
+
+//Pri vybirani/zobrazeni kontaktu pridat klavesu kterou kdyz zmacknu tak se mi zobrazi vsechny kategorie pomoci vybirani asi zase sipkama kde muzu vybrat 
+//kategorii pro dany kontakt a klavesu ktera kategorii nastavi na ""
+//Filtrovani a vyhledavani
+//uprava a odstranovani kategorii

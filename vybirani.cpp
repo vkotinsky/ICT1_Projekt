@@ -5,7 +5,7 @@
 #include "funkce.h"
 
 
-void vyber_kontakt(struct kontakt** prvni)
+void vyber_kontakt(struct kontakt** prvni, char* kategorie[], int* pocet_cat)
 {
     int pocet = 0;
 
@@ -83,9 +83,23 @@ void vyber_kontakt(struct kontakt** prvni)
             case 27:
                 return;
             //a
-            case 97:
+            case 'a':
             {  
                 onadd(prvni, &pocet);
+                break;
+            }
+            case 'k':
+            {
+                int klavesa = show_cat(kategorie, pocet_cat);
+                    switch (klavesa)
+                    {
+                         case 'a':
+                        {
+                            add_cat(kategorie, pocet_cat);
+                            show_cat(kategorie, pocet_cat);
+                            break;
+                        }
+                    }
                 break;
             }
 
