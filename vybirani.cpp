@@ -98,16 +98,12 @@ void vyber_kontakt(struct kontakt** prvni, char* kategorie[], int* pocet_cat)
             }
             case 'k':
             {
-                int klavesa = show_cat(kategorie, pocet_cat);
-                    switch (klavesa)
-                    {
-                         case 'a':
-                        {
-                            add_cat(kategorie, pocet_cat);
-                            show_cat(kategorie, pocet_cat);
-                            break;
-                        }
-                    }
+                int index = show_cat(kategorie, pocet_cat);
+                    
+                if (index >= 0)
+                {
+                    cat_info(kategorie, index, *prvni);
+                }
                 break;
             }
 
