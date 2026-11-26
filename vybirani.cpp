@@ -5,7 +5,7 @@
 #include "funkce.h"
 
 
-void vyber_kontakt(struct kontakt** prvni)
+void vyber_kontakt(struct kontakt** prvni, char* kategorie[], int* pocet_cat)
 {
     int pocet = 0;
 
@@ -29,7 +29,7 @@ void vyber_kontakt(struct kontakt** prvni)
 
         zacatek = *prvni;
 
-        printf("a: Pridani kontaktu\nEnter: Vybrani kontaktu\nEsc: Ukonceni\n\n");
+        printf("a: Pridani kontaktu\nk: Seznam kategorii\nEnter: Vybrani kontaktu\nEsc: Ukonceni\n\n");
         //posouvání "vybrany" pomocí šipek funguje jako index 
         for(int i = 0; i < pocet; i++)
         {
@@ -71,21 +71,43 @@ void vyber_kontakt(struct kontakt** prvni)
             // Enter
             case 13:
             {
-                struct kontakt* uk_vybrany = *prvni;
-                for (int i = 0; i < vybrany; i++) {
-                    uk_vybrany = uk_vybrany->dalsi;
+                if (pocet == 0)
+                    {
+                        break;
+                    }
+                zacatek = *prvni;
+                for (int i = 0; i < vybrany; i++) 
+                {
+                    zacatek = zacatek->dalsi;
                 }
-
-                show(uk_vybrany, prvni, &pocet);
+                show(zacatek, prvni, &pocet, kategorie, pocet_cat);
+                if (vybrany >= pocet && vybrany > 0)
+                {   
+                    vybrany = pocet - 1;
+                }
                 break;
             }
             //Esc
             case 27:
                 return;
             //a
-            case 97:
+            case 'a':
             {  
                 onadd(prvni, &pocet);
+                break;
+            }
+            case 'k':
+            {
+                int klavesa = show_cat(kategorie, pocet_cat);
+                    switch (klavesa)
+                    {
+                         case 'a':
+                        {
+                            add_cat(kategorie, pocet_cat);
+                            show_cat(kategorie, pocet_cat);
+                            break;
+                        }
+                    }
                 break;
             }
 
