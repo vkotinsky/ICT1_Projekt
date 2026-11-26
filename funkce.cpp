@@ -211,16 +211,6 @@ void edit(struct kontakt* vy_kontakt)
 
 
 
-void kontakt_kat()
-{
-
-
-
-
-
-
-}
-
 int show_cat(char* kategorie[], int* pocet_cat)
 {
 
@@ -307,6 +297,40 @@ void add_cat(char* kategorie[], int* pocet_cat)
 
 }
 
+
+
+void cat_info(char* kategorie[], int index, struct kontakt* prvni)
+{
+    while (true)
+    {
+        system("cls");
+        printf("Kontakty v kategorii: %s\n\n", kategorie[index]);
+
+        struct kontakt* zacatek = prvni;
+        
+        while (zacatek)
+        {
+           
+            if (strcmp(zacatek->kategorie, kategorie[index]) == 0)
+            {
+                printf("%s (%s %s) \n", 
+                       zacatek->prezdivka, zacatek->jmeno, zacatek->prijmeni);
+                
+            }
+            zacatek = zacatek->dalsi;
+        }
+
+      
+
+        printf("\n\nEsc: Vraceni zpet");
+        
+        int klavesa = _getch();
+        if (klavesa == 27) // Esc
+        {
+            return;
+        }
+    }
+}
 
 //Filtrovani a vyhledavani
 //uprava a odstranovani kategorii
