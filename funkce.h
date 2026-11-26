@@ -19,7 +19,7 @@ struct kontakt
 
 void add(char* prezdivka, char* jmeno, char* prijmeni, char* telefon, char* email, struct kontakt** uk_prvni);
 void del (struct kontakt* vy_kontakt, struct kontakt** prvni, int* pocet);
-void show (struct kontakt* vy_kontakt, struct kontakt** prvni, int* pocet);
+void show (struct kontakt* vy_kontakt, struct kontakt** prvni, int* pocet, char* kategorie[], int* pocet_cat);
 void onadd(struct kontakt** prvni, int* pocet);
 void edit(struct kontakt* vy_kontakt);
 int show_cat(char* kategorie[], int* pocet_cat);

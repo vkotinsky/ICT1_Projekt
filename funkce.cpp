@@ -101,7 +101,7 @@ void onadd(struct kontakt** prvni, int* pocet)
 }
 
 //Funkce na vypsani vsech informaci o kontaktu
-void show (struct kontakt* vy_kontakt, struct kontakt** prvni, int* pocet)
+void show (struct kontakt* vy_kontakt, struct kontakt** prvni, int* pocet, char* kategorie[], int* pocet_cat)
 {
     while (true)
     {
@@ -113,21 +113,20 @@ void show (struct kontakt* vy_kontakt, struct kontakt** prvni, int* pocet)
         printf("Prijmeni: %s\n", vy_kontakt->prijmeni);
         printf("Telefon: %s\n", vy_kontakt->telefon);
         printf("Email: %s\n", vy_kontakt->email);
-
-        if (vy_kontakt->kategorie != "")
+        if (vy_kontakt->kategorie[0] != '\0')
             {
                 printf("Kategorie: %s\n", vy_kontakt->kategorie);
             }
-        
         printf("\n\nd: Smazani Kontaktu");
         printf("\ne: Uprava Kontaktu");
-        printf("\nb: Vraceni zpet");
+        printf("\nk: Zvoleni kategorie");
+        printf("\nEsc: Vraceni zpet");
 
         int klavesa = _getch();    
         switch (klavesa)
         {
             //Zmacknuti b = vraceni do funkce vybirani
-            case 'b':
+            case 27:
                 return;
             //d = smazani kontaktu
             case 'd':
@@ -142,10 +141,19 @@ void show (struct kontakt* vy_kontakt, struct kontakt** prvni, int* pocet)
                 break;
 
             }
-            case 107:
+            case 'k':
             {
-
-
+                int index = show_cat(kategorie, pocet_cat);\
+                if (index == -1)
+                {
+                    strcpy(vy_kontakt->kategorie, "");
+                }
+                
+                else if (index >= 0)
+                {
+                    strcpy(vy_kontakt->kategorie, kategorie[index]);
+                }
+                break;
             }
         }
     }   
@@ -193,8 +201,8 @@ void edit(struct kontakt* vy_kontakt)
     }
 
     
-    printf("Zadejte novy email (puvodni: %s): ", vy_kontakt->telefon);
-    fgets(temp, 50, stdin);
+    printf("Zadejte novy telefon (puvodni: %s): ", vy_kontakt->telefon);
+    fgets(temp, DELKAJMENA, stdin);
     temp[strcspn(temp, "\n")] = 0;
     if (strlen(temp) > 0) {
         strcpy(vy_kontakt->telefon, temp);
@@ -216,27 +224,72 @@ void kontakt_kat()
 int show_cat(char* kategorie[], int* pocet_cat)
 {
 
-    system("cls");
-    printf("Seznam kategorii:\n\n");
-    
-    for (int i = 0; i < (*pocet_cat); i++)
+    int vybrany = 0;
+
+     while (true)
     {
-        printf("%d. %s\n", i + 1, kategorie[i]);
+        //vymazani terminalu
+        system("cls");
+        printf("a: Pridani kategorie\nn: Zadna kategorie\nEnter: Vybrani kategorie\nEsc: Ukonceni\n\n");
+        //posouvání "vybrany" pomocí šipek funguje jako index 
+        for(int i = 0; i < *pocet_cat; i++)
+        {
+            if (i == vybrany)
+            {
+                printf("\n%d. %s <--", i + 1, kategorie[i]);
+            }
+            else 
+            {
+                printf("\n%d. %s ", i + 1, kategorie[i]);
+            }
+        }
+
+        int klavesa = _getch();
+        
+        switch (klavesa)
+        {
+            //sipky
+            case 0:
+            case 224:
+            {
+                klavesa = _getch();
+
+                // sipka nahoru
+                if (klavesa == 72 && vybrany > 0) {
+                    vybrany--; 
+                }
+                // sipka dolu
+                else if (klavesa == 80 && vybrany < *pocet_cat - 1) {   
+                    vybrany++;
+                }
+                break;
+            }
+            case 27:
+                return -2;
+            case 13:
+            {
+                return vybrany;
+            }
+            case 'a':
+            {
+                add_cat(kategorie, pocet_cat);
+                break;
+            }
+            case 'n':
+            {
+                return -1;
+            }
+        }
+
+
     }
-    
-    printf("\na = Pridani nove kategorie");
-    printf("\nJina libovolna klavesa = Navrat");
-
-    int klavesa = _getch();
-
-    return klavesa;
 }
 
 void add_cat(char* kategorie[], int* pocet_cat)
 {
     char jmeno_cat[DELKAJMENA];
 
-    if (*pocet_cat < MAX)
+    if (*pocet_cat > MAX)
     {  
         printf("Max kategorii\n");
         return;
@@ -254,7 +307,8 @@ void add_cat(char* kategorie[], int* pocet_cat)
 
 }
 
-//Pri vybirani/zobrazeni kontaktu pridat klavesu kterou kdyz zmacknu tak se mi zobrazi vsechny kategorie pomoci vybirani asi zase sipkama kde muzu vybrat 
-//kategorii pro dany kontakt a klavesu ktera kategorii nastavi na ""
+
 //Filtrovani a vyhledavani
 //uprava a odstranovani kategorii
+//rozdeleni funkci do vice souboru
+//pridani aspon 15 kontaktu s normalnim jmenem aspon 4 kategorie
