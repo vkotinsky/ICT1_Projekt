@@ -7,4 +7,5 @@ add_executable(ICT1_Projekt
     funkce_kont.cpp 
     vybirani.cpp 
     funkce_cat.cpp
+    naplneni_kontaktu.cpp
 )

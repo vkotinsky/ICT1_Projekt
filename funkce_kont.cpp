@@ -6,7 +6,7 @@
 #include <conio.h>
 
 //Funkce na pridani kontaktu
-void add(char* prezdivka, char* jmeno, char* prijmeni, char* telefon, char* email, struct kontakt** uk_prvni)
+void add(const char* prezdivka, const char* jmeno, const char* prijmeni, const char* telefon, const char* email, struct kontakt** uk_prvni)
 {
     struct kontakt* novyKontakt;
     struct kontakt* aktKontakt;
