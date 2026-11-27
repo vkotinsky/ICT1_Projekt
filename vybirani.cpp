@@ -2,7 +2,8 @@
 #include <stdlib.h>
 #include <conio.h>
 
-#include "funkce.h"
+#include "funkce_kont.h"
+#include "funkce_cat.h"
 
 
 void vyber_kontakt(struct kontakt** prvni, char* kategorie[], int* pocet_cat)
@@ -31,18 +32,37 @@ void vyber_kontakt(struct kontakt** prvni, char* kategorie[], int* pocet_cat)
 
         printf("a: Pridani kontaktu\nk: Seznam kategorii\nEnter: Vybrani kontaktu\nEsc: Ukonceni\n\n");
         //posouvání "vybrany" pomocí šipek funguje jako index 
-        for(int i = 0; i < pocet; i++)
+    for(int i = 0; i < pocet; i++)
+    {
+        // Zjistíme, zda kategorie existuje a není prázdná
+        int ma_kategorii = (zacatek->kategorie[0] != '\0' && zacatek->kategorie[0] != ' ');
+
+        // Vypsání řádku podle toho, zda jde o vybraný kontakt
+        if (i == vybrany)
         {
-            if (i == vybrany)
+            if (ma_kategorii)
             {
-                printf("\n%s, [%s %s] <--", zacatek->prezdivka, zacatek->jmeno, zacatek->prijmeni);
+                printf("%s |%s %s| [%s]  <--\n", zacatek->prezdivka, zacatek->jmeno, zacatek->prijmeni, zacatek->kategorie);
             }
-            else 
+            else
             {
-                printf("\n%s, [%s %s]", zacatek->prezdivka, zacatek->jmeno, zacatek->prijmeni);
+                printf("%s |%s %s|  <--\n", zacatek->prezdivka, zacatek->jmeno, zacatek->prijmeni);
             }
-            zacatek = zacatek->dalsi;
         }
+        else 
+        {
+            if (ma_kategorii)
+            {
+                printf("%s |%s %s| [%s]\n", zacatek->prezdivka, zacatek->jmeno, zacatek->prijmeni, zacatek->kategorie);
+            }
+            else
+            {
+                printf("%s |%s %s|\n", zacatek->prezdivka, zacatek->jmeno, zacatek->prijmeni);
+            }
+        }
+    
+        zacatek = zacatek->dalsi;
+    }
 
 
 
