@@ -35,11 +35,25 @@ void vyber_kontakt(struct kontakt** prvni, char* kategorie[], int* pocet_cat)
         {
             if (i == vybrany)
             {
-                printf("\n%s, [%s %s] <--", zacatek->prezdivka, zacatek->jmeno, zacatek->prijmeni);
+                if (zacatek->kategorie[0] != '\0')
+                {
+                    printf("\n%s |%s %s| [%s]\t<--", zacatek->prezdivka, zacatek->jmeno, zacatek->prijmeni, zacatek->kategorie);
+                }
+                else
+                {
+                    printf("\n%s |%s %s|\t\t<--", zacatek->prezdivka, zacatek->jmeno, zacatek->prijmeni);
+                }
             }
             else 
             {
-                printf("\n%s, [%s %s]", zacatek->prezdivka, zacatek->jmeno, zacatek->prijmeni);
+                if (zacatek->kategorie[0] != '\0')
+                {
+                    printf("\n%s |%s %s| [%s]", zacatek->prezdivka, zacatek->jmeno, zacatek->prijmeni, zacatek->kategorie);
+                }
+                else
+                {
+                    printf("\n%s |%s %s|", zacatek->prezdivka, zacatek->jmeno, zacatek->prijmeni);
+                }
             }
             zacatek = zacatek->dalsi;
         }
