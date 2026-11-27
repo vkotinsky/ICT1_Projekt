@@ -1,5 +1,5 @@
 #include <iostream>
-#include "funkce.h"
+#include "funkce_kont.h"
 #include "vybirani.h"
 
 
