@@ -113,7 +113,6 @@ void vyber_kontakt(struct kontakt** prvni, char* kategorie[], int* pocet_cat)
                 }
                 show(zacatek, prvni, &pocet, kategorie, pocet_cat);
 
-                serad_kontakty(prvni);
 
                 if (vybrany >= pocet && vybrany > 0)
                 {   
@@ -128,7 +127,6 @@ void vyber_kontakt(struct kontakt** prvni, char* kategorie[], int* pocet_cat)
             case 'a':
             {  
                 onadd(prvni, &pocet);
-                serad_kontakty(prvni);
                 break;
             }
             case 'k':
