@@ -93,7 +93,7 @@ void onadd(struct kontakt** prvni, int* pocet)
     email[strcspn(email, "\n")] = 0;
 
     printf("Zadejte telefon: ");
-    fgets(telefon, 20, stdin);
+    fgets(telefon, DELKAJMENA, stdin);
     telefon[strcspn(telefon, "\n")] = 0;
 
     add(prezdivka, jmeno, prijmeni, telefon, email, prvni);
@@ -142,6 +142,12 @@ void show (struct kontakt* vy_kontakt, struct kontakt** prvni, int* pocet, char*
                 break;
 
             }
+			//h = vyhledavani kontaktu podle prijmeni
+            case 'h':
+            {
+                vyhledej(*prvni);
+                break;
+            }
             //k = Zarazeni do kategorie
             case 'k':
             {
@@ -160,7 +166,6 @@ void show (struct kontakt* vy_kontakt, struct kontakt** prvni, int* pocet, char*
         }
     }   
 }
-
 
 //Funkce na upravu kontaktu
 void edit(struct kontakt* vy_kontakt)
@@ -211,11 +216,111 @@ void edit(struct kontakt* vy_kontakt)
     }
 }
 
+//Funkce na vyhledani kontaktu podle prijmeni
+void vyhledej(struct kontakt* prvni)
+{
+    char hledane[DELKAJMENA];
+    struct kontakt* aktKontakt = prvni;
+    int nalezeno = 0;
 
+    if (prvni == NULL)
+    {
+        printf("\nSeznam kontaktu je prazdny.\n");
+        _getch();
+        return;
+    }
 
+    printf("\nZadejte prijmeni pro vyhledani: ");
+    fgets(hledane, DELKAJMENA, stdin);
+    hledane[strcspn(hledane, "\n")] = 0;
 
+    system("cls");
 
-//Filtrovani a vyhledavani
-//uprava a odstranovani kategorii
-//rozdeleni funkci do vice souboru
-//pridani aspon 15 kontaktu s normalnim jmenem aspon 4 kategorie
+    printf("Vysledky vyhledavani:\n\n");
+
+    while (aktKontakt != NULL)
+    {
+        if (strcmp(aktKontakt->prijmeni, hledane) == 0)
+        {
+            printf("Prezdivka: %s\n", aktKontakt->prezdivka);
+            printf("Jmeno: %s\n", aktKontakt->jmeno);
+            printf("Prijmeni: %s\n", aktKontakt->prijmeni);
+            printf("Telefon: %s\n", aktKontakt->telefon);
+            printf("Email: %s\n", aktKontakt->email);
+
+            if (aktKontakt->kategorie[0] != '\0')
+            {
+                printf("Kategorie: %s\n", aktKontakt->kategorie);
+            }
+
+            printf("\n-------------------------\n");
+
+            nalezeno++;
+        }
+
+        aktKontakt = aktKontakt->dalsi;
+    }
+
+    if (nalezeno == 0)
+    {
+        printf("Kontakt nebyl nalezen.\n");
+    }
+    else
+    {
+        printf("Pocet nalezenych kontaktu: %d\n", nalezeno);
+    }
+
+    printf("\nStisknete Esc pro navrat.");
+    _getch();
+}
+
+// Funkce na serazeni kontaktu podle prijmeni
+void serad_kontakty(struct kontakt** prvni)
+{
+    struct kontakt* aktualni;
+    struct kontakt* dalsi;
+    struct kontakt* predchozi;
+
+    if (*prvni == NULL || (*prvni)->dalsi == NULL)
+    {
+        return;
+    }
+
+    int vymena;
+
+    do
+    {
+        vymena = 0;
+        aktualni = *prvni;
+        predchozi = NULL;
+
+        while (aktualni->dalsi != NULL)
+        {
+            dalsi = aktualni->dalsi;
+
+            if (strcmp(aktualni->prijmeni, dalsi->prijmeni) > 0)
+            {
+                aktualni->dalsi = dalsi->dalsi;
+                dalsi->dalsi = aktualni;
+
+                if (predchozi == NULL)
+                {
+                    *prvni = dalsi;
+                }
+                else
+                {
+                    predchozi->dalsi = dalsi;
+                }
+
+                predchozi = dalsi;
+                vymena = 1;
+            }
+            else
+            {
+                predchozi = aktualni;
+                aktualni = aktualni->dalsi;
+            }
+        }
+
+    } while (vymena);
+}

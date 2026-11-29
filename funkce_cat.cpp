@@ -66,7 +66,7 @@ void add_cat(char* kategorie[], int* pocet_cat)
 {
     char jmeno_cat[DELKAJMENA];
 
-    if (*pocet_cat > MAX)
+    if (*pocet_cat >= MAX)
     {  
         printf("Max kategorii\n");
         return;

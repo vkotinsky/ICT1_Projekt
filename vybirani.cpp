@@ -8,6 +8,7 @@
 
 void vyber_kontakt(struct kontakt** prvni, char* kategorie[], int* pocet_cat)
 {
+
     int pocet = 0;
 
     struct kontakt* zacatek = *prvni;
@@ -30,7 +31,12 @@ void vyber_kontakt(struct kontakt** prvni, char* kategorie[], int* pocet_cat)
 
         zacatek = *prvni;
 
-        printf("a: Pridani kontaktu\nk: Seznam kategorii\nEnter: Vybrani kontaktu\nEsc: Ukonceni\n\n");
+        printf("a: Pridani kontaktu\n");
+        printf("h: Vyhledavani\n");
+        printf("k: Seznam kategorii\n");
+        printf("s: Serazeni kontaktu\n");
+        printf("Enter: Vybrani kontaktu\n");
+        printf("Esc: Ukonceni\n\n");
         //posouvání "vybrany" pomocí šipek funguje jako index 
     for(int i = 0; i < pocet; i++)
     {
@@ -64,14 +70,20 @@ void vyber_kontakt(struct kontakt** prvni, char* kategorie[], int* pocet_cat)
         zacatek = zacatek->dalsi;
     }
 
-
-
-
-
         int klavesa = _getch();
         
         switch (klavesa)
         {
+            case 'h':
+            {
+                vyhledej(*prvni);
+                break;
+            }
+            case 's':
+            {
+                serad_kontakty(prvni);
+                break;
+            }
             //sipky
             case 0:
             case 224:
@@ -101,6 +113,9 @@ void vyber_kontakt(struct kontakt** prvni, char* kategorie[], int* pocet_cat)
                     zacatek = zacatek->dalsi;
                 }
                 show(zacatek, prvni, &pocet, kategorie, pocet_cat);
+
+                serad_kontakty(prvni);
+
                 if (vybrany >= pocet && vybrany > 0)
                 {   
                     vybrany = pocet - 1;
@@ -114,6 +129,7 @@ void vyber_kontakt(struct kontakt** prvni, char* kategorie[], int* pocet_cat)
             case 'a':
             {  
                 onadd(prvni, &pocet);
+                serad_kontakty(prvni);
                 break;
             }
             case 'k':
