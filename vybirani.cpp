@@ -8,7 +8,6 @@
 
 void vyber_kontakt(struct kontakt** prvni, char* kategorie[], int* pocet_cat)
 {
-
     int pocet = 0;
 
     struct kontakt* zacatek = *prvni;

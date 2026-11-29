@@ -216,6 +216,7 @@ void edit(struct kontakt* vy_kontakt)
     }
 }
 
+
 //Funkce na vyhledani kontaktu podle prijmeni
 void vyhledej(struct kontakt* prvni)
 {
@@ -273,7 +274,6 @@ void vyhledej(struct kontakt* prvni)
     printf("\nStisknete Esc pro navrat.");
     _getch();
 }
-
 // Funkce na serazeni kontaktu podle prijmeni
 void serad_kontakty(struct kontakt** prvni)
 {

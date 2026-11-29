@@ -4,7 +4,7 @@
 #include "naplneni_kontaktu.h"
 
 int main() {
-    //Ukazatel na první kontakt (nikdy nemazat)
+
     struct kontakt* prvni = NULL;
     char* kategorie[MAX] = {(char*)"Oblibene", (char*)"Rodina", (char*)"Prace", (char*)"Skola"};
     int pocet_cat = 4;
