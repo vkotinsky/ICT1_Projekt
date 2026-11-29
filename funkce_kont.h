@@ -14,4 +14,5 @@ void del (struct kontakt* vy_kontakt, struct kontakt** prvni, int* pocet);
 void show (struct kontakt* vy_kontakt, struct kontakt** prvni, int* pocet, char* kategorie[], int* pocet_cat);
 void onadd(struct kontakt** prvni, int* pocet);
 void edit(struct kontakt* vy_kontakt);
-
+void vyhledej(struct kontakt* prvni);
+void serad_kontakty(struct kontakt** prvni);
