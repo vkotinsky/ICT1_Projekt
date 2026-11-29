@@ -4,12 +4,11 @@
 #include "naplneni_kontaktu.h"
 
 int main() {
-
     struct kontakt* prvni = NULL;
-    char* kategorie[MAX] = {(char*)"Oblibene", (char*)"Rodina", (char*)"Prace", (char*)"Skola"};
-    int pocet_cat = 4;
+    char* kategorie[MAX];
+    int pocet_cat = 0;
 
-    naplneni(&prvni);
+    naplneni(&prvni, kategorie, &pocet_cat);
     vyber_kontakt(&prvni, kategorie, &pocet_cat);
 
     return 0;

@@ -18,3 +18,4 @@ struct kontakt
 int show_cat(char* kategorie[], int* pocet_cat);
 void add_cat(char* kategorie[], int* pocet_cat);
 void cat_info(char* kategorie[], int index, struct kontakt* prvni);
+void edit_cat(char* kategorie[], int index, struct kontakt* prvni);

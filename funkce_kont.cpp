@@ -151,7 +151,7 @@ void show (struct kontakt* vy_kontakt, struct kontakt** prvni, int* pocet, char*
             //k = Zarazeni do kategorie
             case 'k':
             {
-                int index = show_cat(kategorie, pocet_cat);\
+                int index = show_cat(kategorie, pocet_cat);
                 if (index == -1)
                 {
                     strcpy(vy_kontakt->kategorie, "");

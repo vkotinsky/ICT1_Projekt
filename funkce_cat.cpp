@@ -100,12 +100,51 @@ void cat_info(char* kategorie[], int index, struct kontakt* prvni)
             }
             zacatek = zacatek->dalsi;
         }
+        printf("\n\nu: Uprava kategorie");
+        printf("\nEsc: Vraceni zpet");
 
-        printf("\n\nEsc: Vraceni zpet");
         int klavesa = _getch();
-        if (klavesa == 27) // Esc
+        switch (klavesa)
         {
+        case 27:
+            {
             return;
+            }
+        case 'u':
+            edit_cat(kategorie, index, prvni);
+            break;
         }
+        
+
+        }
+}
+//funkce pro přejmenování kategorie
+void edit_cat(char* kategorie[], int index, struct kontakt* prvni)
+{
+    char stary_nazev[50];
+    strcpy(stary_nazev, kategorie[index]);
+
+    system("cls");
+    printf("Puvodni nazev kategorie: %s\n", stary_nazev);
+    printf("Zadej novy nazev kategorie: ");
+
+    char novy_nazev[50];
+    scanf("%49s", novy_nazev);
+
+    free(kategorie[index]);
+    kategorie[index] = (char*)malloc(strlen(novy_nazev) + 1);
+    strcpy(kategorie[index], novy_nazev);
+
+    struct kontakt* aktualni = prvni;
+    while (aktualni != NULL)
+    {
+        if (strcmp(aktualni->kategorie, stary_nazev) == 0)
+        {
+            strcpy(aktualni->kategorie, novy_nazev);
+        }
+        aktualni = aktualni->dalsi;
     }
+
+    printf("\nKategorie byla úspěšně přejmenována!\n");
+    return;
 }

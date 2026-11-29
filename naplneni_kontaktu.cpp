@@ -1,11 +1,12 @@
 
-
+#include <stdlib.h>
+#include <string.h>
 #include "funkce_kont.h"
 #include "funkce_cat.h"
 
 
 
-void naplneni(struct kontakt** prvni)
+void naplneni(struct kontakt** prvni, char* kategorie[], int* pocet_cat)
 {
     add("Honza", "Jan", "Novak", "643 675 754", "jannovak@gmail.com", prvni);
     add("Dan", "Daniel", "Tomes", "643 643 789", "dantomes@gmail.com", prvni);
@@ -22,4 +23,10 @@ void naplneni(struct kontakt** prvni)
     add("Veru", "Veronika", "Jelinekova", "725 667 788", "veronika.jelinekova@seznam.cz", prvni);
     add("David", "David", "Kolar", "603 444 555", "david.kolar@gmail.com", prvni);
     add("Nikca", "Nikola", "Nedomova", "731 222 333", "nikola.nedomova@email.cz", prvni);
+
+    *pocet_cat = 4;
+    kategorie[0] = (char*)malloc(9); strcpy(kategorie[0], "Oblibene");
+    kategorie[1] = (char*)malloc(7); strcpy(kategorie[1], "Rodina");
+    kategorie[2] = (char*)malloc(6); strcpy(kategorie[2], "Prace");
+    kategorie[3] = (char*)malloc(6); strcpy(kategorie[3], "Skola");
 }
