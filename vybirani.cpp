@@ -12,7 +12,7 @@ void vyber_kontakt(struct kontakt** prvni, char* kategorie[], int* pocet_cat)
 
     struct kontakt* zacatek = *prvni;
 
-    //zjisteni poctu kontaktu
+    //zjisteni poctu
     while (zacatek)
     {
         pocet++;
@@ -25,7 +25,6 @@ void vyber_kontakt(struct kontakt** prvni, char* kategorie[], int* pocet_cat)
 
     while (true)
     {
-        //vymazani terminalu
         system("cls");
 
         zacatek = *prvni;
@@ -36,13 +35,11 @@ void vyber_kontakt(struct kontakt** prvni, char* kategorie[], int* pocet_cat)
         printf("s: Serazeni kontaktu\n");
         printf("Enter: Vybrani kontaktu\n");
         printf("Esc: Ukonceni\n\n");
-        //posouvání "vybrany" pomocí šipek funguje jako index 
+        //posouvání 
     for(int i = 0; i < pocet; i++)
     {
-        // Zjistíme, zda kategorie existuje a není prázdná
         int ma_kategorii = (zacatek->kategorie[0] != '\0' && zacatek->kategorie[0] != ' ');
-
-        // Vypsání řádku podle toho, zda jde o vybraný kontakt
+        
         if (i == vybrany)
         {
             if (ma_kategorii)
