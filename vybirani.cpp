@@ -135,7 +135,7 @@ void vyber_kontakt(struct kontakt** prvni, char* kategorie[], int* pocet_cat)
                     
                 if (index >= 0)
                 {
-                    cat_info(kategorie, index, *prvni);
+                    cat_info(kategorie, index, *prvni, pocet_cat);
                 }
                 break;
             }

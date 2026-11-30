@@ -25,8 +25,32 @@ void naplneni(struct kontakt** prvni, char* kategorie[], int* pocet_cat)
     add("Nikca", "Nikola", "Nedomova", "731 222 333", "nikola.nedomova@email.cz", prvni);
 
     *pocet_cat = 4;
-    kategorie[0] = (char*)malloc(9); strcpy(kategorie[0], "Oblibene");
-    kategorie[1] = (char*)malloc(7); strcpy(kategorie[1], "Rodina");
-    kategorie[2] = (char*)malloc(6); strcpy(kategorie[2], "Prace");
-    kategorie[3] = (char*)malloc(6); strcpy(kategorie[3], "Skola");
+    kategorie[0] = (char*)malloc(9); strcpy_s(kategorie[0], 9, "Oblibene");
+    kategorie[1] = (char*)malloc(7); strcpy_s(kategorie[1], 7, "Rodina");
+    kategorie[2] = (char*)malloc(6); strcpy_s(kategorie[2], 6, "Prace");
+    kategorie[3] = (char*)malloc(6); strcpy_s(kategorie[3], 6, "Skola");
+}
+
+// Funkce na uvolneni pameti
+void uvolni_pamet(struct kontakt** prvni, char* kategorie[], int* pocet_cat)
+{
+    struct kontakt* aktualni = *prvni;
+    struct kontakt* dalsi = NULL;
+
+    while (aktualni != NULL)
+    {
+        dalsi = aktualni->dalsi; 
+        free(aktualni);          
+        aktualni = dalsi;        
+    }
+
+    for (int i = 0; i < *pocet_cat; i++)
+    {
+        if (kategorie[i] != NULL)
+        {
+            free(kategorie[i]);
+            kategorie[i] = NULL;
+        }
+    }
+    *pocet_cat = 0;
 }

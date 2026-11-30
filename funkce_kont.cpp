@@ -13,13 +13,13 @@ void add(const char* prezdivka, const char* jmeno, const char* prijmeni, const c
 
     novyKontakt = (struct kontakt*) malloc(sizeof(struct kontakt));
 
-    strcpy(novyKontakt->prezdivka, prezdivka);
-    strcpy(novyKontakt->jmeno, jmeno);
-    strcpy(novyKontakt->prijmeni, prijmeni);
-    strcpy(novyKontakt->email, email);
-    strcpy(novyKontakt->telefon, telefon);
+    strcpy_s(novyKontakt->prezdivka, prezdivka);
+    strcpy_s(novyKontakt->jmeno, jmeno);
+    strcpy_s(novyKontakt->prijmeni, prijmeni);
+    strcpy_s(novyKontakt->email, email);
+    strcpy_s(novyKontakt->telefon, telefon);
     novyKontakt->dalsi = NULL;
-    strcpy(novyKontakt->kategorie, "");
+    strcpy_s(novyKontakt->kategorie, "");
 
     if (*uk_prvni == NULL)
     {
@@ -154,12 +154,12 @@ void show (struct kontakt* vy_kontakt, struct kontakt** prvni, int* pocet, char*
                 int index = show_cat(kategorie, pocet_cat);
                 if (index == -1)
                 {
-                    strcpy(vy_kontakt->kategorie, "");
+                    strcpy_s(vy_kontakt->kategorie, "");
                 }
                 
                 else if (index >= 0)
                 {
-                    strcpy(vy_kontakt->kategorie, kategorie[index]);
+                    strcpy_s(vy_kontakt->kategorie, kategorie[index]);
                 }
                 break;
             }
@@ -171,51 +171,44 @@ void show (struct kontakt* vy_kontakt, struct kontakt** prvni, int* pocet, char*
 void edit(struct kontakt* vy_kontakt)
 {
     char temp[50]; 
-
     system("cls");
     printf("Uprava kontaktu (stisknutim Enteru ponechate puvodni hodnotu)\n\n");
 
-    
     printf("Zadejte novou prezdivku (puvodni: %s): ", vy_kontakt->prezdivka);
     fgets(temp, DELKAJMENA, stdin);
     temp[strcspn(temp, "\n")] = 0;
     if (strlen(temp) > 0) { 
-        strcpy(vy_kontakt->prezdivka, temp);
+        strcpy_s(vy_kontakt->prezdivka, temp);
     }
-
     
     printf("Zadejte nove jmeno (puvodni: %s): ", vy_kontakt->jmeno);
     fgets(temp, DELKAJMENA, stdin);
     temp[strcspn(temp, "\n")] = 0;
     if (strlen(temp) > 0) {
-        strcpy(vy_kontakt->jmeno, temp);
+        strcpy_s(vy_kontakt->jmeno, temp);
     }
-
    
     printf("Zadejte nove prijmeni (puvodni: %s): ", vy_kontakt->prijmeni);
     fgets(temp, DELKAJMENA, stdin);
     temp[strcspn(temp, "\n")] = 0;
     if (strlen(temp) > 0) {
-        strcpy(vy_kontakt->prijmeni, temp);
+        strcpy_s(vy_kontakt->prijmeni, temp);
     }
-
     
     printf("Zadejte novy email (puvodni: %s): ", vy_kontakt->email);
     fgets(temp, 50, stdin);
     temp[strcspn(temp, "\n")] = 0;
     if (strlen(temp) > 0) {
-        strcpy(vy_kontakt->email, temp);
+        strcpy_s(vy_kontakt->email, temp);
     }
-
     
     printf("Zadejte novy telefon (puvodni: %s): ", vy_kontakt->telefon);
     fgets(temp, DELKAJMENA, stdin);
     temp[strcspn(temp, "\n")] = 0;
     if (strlen(temp) > 0) {
-        strcpy(vy_kontakt->telefon, temp);
+        strcpy_s(vy_kontakt->telefon, temp);
     }
 }
-
 
 //Funkce na vyhledani kontaktu podle prijmeni
 void vyhledej(struct kontakt* prvni)

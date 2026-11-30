@@ -11,6 +11,8 @@ int main() {
     naplneni(&prvni, kategorie, &pocet_cat);
     vyber_kontakt(&prvni, kategorie, &pocet_cat);
 
+    uvolni_pamet(&prvni, kategorie, &pocet_cat);
+
     return 0;
 }
 
